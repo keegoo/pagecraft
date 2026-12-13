@@ -66,17 +66,12 @@ code {
 
 /* Code blocks */
 pre {
-  font-family: "Menlo", monospace;
-  font-size: 0.85em;
-  line-height: 1.5;
-
+  line-height: 1.25;
   padding: 1em;
   margin-top: 1em;
   margin-bottom: 1em;
-
   background-color: #f4f4f4;
   border-radius: 6px;
-
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
