@@ -1,3 +1,7 @@
+---
+title: "Word2Vec"
+---
+
 # Word2Vec Tutorial：从词语共现到词向量
 
 ## Prompt
