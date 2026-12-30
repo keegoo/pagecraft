@@ -33,7 +33,7 @@ ul, li, dl, dt, dd {
 }
 html {
   line-height: 1.2;
-  font-family: Georgia, serif;
+  font-family: "Noto Serif CJK SC", serif;
   color: #1a1a1a;
   color: light-dark(#1a1a1a, #cfcfc2);
   background-color: light-dark(transparent, #232629);
@@ -97,6 +97,11 @@ li > ol, li > ul {
 }
 blockquote {
   margin: 1em 0 1em 1.7em;
+  padding-left: 1em;
+  border-left: 3px solid #cccccc;
+  border-left: 3px solid light-dark(#cccccc, #5a5a5a);
+  color: #666666;
+  color: light-dark(#666666, #b3b3a8);
 }
 code {
   font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
@@ -106,7 +111,13 @@ code {
 }
 pre {
   margin: 1em 0;
+  padding: 1em;
   overflow: auto;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background-color: #f4f4f4;
+  background-color: light-dark(#f4f4f4, #31363b);
 }
 pre code {
   padding: 0;
@@ -114,7 +125,6 @@ pre code {
   overflow-wrap: normal;
 }
 .sourceCode {
-  background-color: transparent;
   overflow: visible;
 }
 hr {
