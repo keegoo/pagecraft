@@ -42,7 +42,7 @@ ul, li, dl, dt, dd {
   vertical-align: baseline;
 }
 html {
-  line-height: 1.2;
+  line-height: 1.6;
   font-family: var(--font-body);
   color: #1a1a1a;
   color: light-dark(#1a1a1a, #cfcfc2);
@@ -105,11 +105,11 @@ ol, ul {
 li > ol, li > ul {
   margin-top: 0;
 }
+
 blockquote {
   margin: 1em 0 1em 1.7em;
   padding-left: 1em;
-  border-left: 3px solid #cccccc;
-  border-left: 3px solid light-dark(#cccccc, #5a5a5a);
+  border-left: 2px solid #999;
   color: #666666;
   color: light-dark(#666666, #b3b3a8);
 }
@@ -215,10 +215,12 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1.6em;
   vertical-align: middle;
 }
+
+/* Display math */
 .display.math {
   display: block;
   text-align: center;
-  margin: 0.5rem auto;
+  margin: 1.4em auto;
 }
 
 /* For title, author, and date on the cover page */
