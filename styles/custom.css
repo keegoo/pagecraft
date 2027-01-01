@@ -14,6 +14,16 @@
    not dropped and the original look is preserved (graceful degradation). */
 :root {
   color-scheme: light dark;
+
+  /* 分别为body和code定义字体， */
+  --font-body: "Noto Serif CJK SC", serif;
+  /*
+    各平台默认安装的最佳代码字体：
+    * Mac: Menlo
+    * Windows: Consolas
+    * Linux: "DejaVu Sans Mono"
+  */
+  --font-code: Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
 @page {
   margin: 10px;
@@ -33,7 +43,7 @@ ul, li, dl, dt, dd {
 }
 html {
   line-height: 1.2;
-  font-family: "Noto Serif CJK SC", serif;
+  font-family: var(--font-body);
   color: #1a1a1a;
   color: light-dark(#1a1a1a, #cfcfc2);
   background-color: light-dark(transparent, #232629);
@@ -103,12 +113,16 @@ blockquote {
   color: #666666;
   color: light-dark(#666666, #b3b3a8);
 }
+
+/* Inline code */
 code {
-  font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+  font-family: var(--font-code);
   font-size: 85%;
   margin: 0;
   hyphens: manual;
 }
+
+/* Code blocks */
 pre {
   margin: 1em 0;
   padding: 1em;
@@ -119,14 +133,18 @@ pre {
   background-color: #f4f4f4;
   background-color: light-dark(#f4f4f4, #31363b);
 }
+
 pre code {
   padding: 0;
   overflow: visible;
+  white-space: inherit;
   overflow-wrap: normal;
 }
+
 .sourceCode {
   overflow: visible;
 }
+
 hr {
   background-color: #1a1a1a;
   background-color: light-dark(#1a1a1a, #cfcfc2);
@@ -162,9 +180,7 @@ header {
   margin-bottom: 4em;
   text-align: center;
 }
-code {
-  white-space: pre-wrap;
-}
+
 span.smallcaps {
   font-variant: small-caps;
 }
