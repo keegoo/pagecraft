@@ -162,7 +162,7 @@ function smtpClient(host, port) {
 async function main() {
   const args = process.argv.slice(2)
   if (args.length !== 1) {
-    console.error('Usage: send-to-kindle.mjs <file.epub>')
+    console.error('Usage: send-to-kindle.js <file.epub>')
     process.exit(1)
   }
 

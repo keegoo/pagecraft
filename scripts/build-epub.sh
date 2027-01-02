@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-SEND_SCRIPT="$ROOT_DIR/scripts/send-to-kindle.mjs"
+SEND_SCRIPT="$ROOT_DIR/scripts/send-to-kindle.js"
 
 usage() {
   cat <<'EOF'
