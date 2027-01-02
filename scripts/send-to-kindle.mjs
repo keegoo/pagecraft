@@ -5,17 +5,39 @@ import net from 'node:net'
 import tls from 'node:tls'
 import os from 'node:os'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-// ---------------- config ----------------
-const CONFIG = {
-  kindleEmail: 'email.name@kindle.com',
-  smtpUser: 'email.name@gmail.com',
-  // Gmail 应用专用密码：Google 账户 → 安全性 → 两步验证 → App passwords
-  // 16 位，空格随意。生成后填在这里。
-  smtpPass: 'xxxx xxxx xxxx xxxx',
+// 读取与脚本同目录的 scripts/.env（KEY=value 每行一条；值可用单/双引号包裹）
+function readEnv() {
+  const envPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '.env')
+  if (!fs.existsSync(envPath)) return {}
+  const env = {}
+  for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
+    const i = line.indexOf('=')
+    if (i === -1) continue
+    const key = line.slice(0, i).trim()
+    if (!key) continue
+    let value = line.slice(i + 1).trim()
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1)
+    }
+    env[key] = value
+  }
+  return env
+}
 
-  smtpHost: 'smtp.gmail.com',
-  smtpPort: 587
+// 返回 SMTP 配置；.env 缺失或某项未填时回退到占位符（main() 会检测占位符并报错）。
+function getConfig() {
+  const env = readEnv()
+  return {
+    kindleEmail: env.KINDLE_EMAIL || 'email.name@kindle.com',
+    smtpUser: env.SMTP_USER || 'email.name@gmail.com',
+    // Gmail 应用专用密码：16 位，空格随意。
+    smtpPass: env.SMTP_PASS || 'xxxx xxxx xxxx xxxx',
+
+    smtpHost: 'smtp.gmail.com',
+    smtpPort: 587
+  }
 }
 
 // RFC 2047 encoded-word for non-ASCII header values (e.g. Chinese titles).
@@ -150,27 +172,29 @@ async function main() {
     process.exit(1)
   }
 
-  const password = CONFIG.smtpPass.replace(/ /g, '') // Gmail app passwords ignore spaces
+  const config = getConfig()
+
+  const password = config.smtpPass.replace(/ /g, '') // Gmail app passwords ignore spaces
   if (/^x+$/.test(password)) {
-    console.error('请先在脚本顶部的 CONFIG 里填好 Gmail 应用专用密码（smtpPass）')
+    console.error('请把 SMTP_PASS（以及 KINDLE_EMAIL / SMTP_USER）写入 scripts/.env，或修改 getConfig() 里的占位符')
     process.exit(1)
   }
 
   const subject = path.basename(epubPath).replace(/\.epub$/i, '')
 
-  const message = buildMessage({ from: CONFIG.smtpUser, to: CONFIG.kindleEmail, subject, epubPath })
+  const message = buildMessage({ from: config.smtpUser, to: config.kindleEmail, subject, epubPath })
 
-  const client = smtpClient(CONFIG.smtpHost, CONFIG.smtpPort)
+  const client = smtpClient(config.smtpHost, config.smtpPort)
   await client.waitGreeting()
   await client.command(`EHLO ${os.hostname()}`)
   await client.command('STARTTLS')
-  await client.upgradeToTls(CONFIG.smtpHost)
+  await client.upgradeToTls(config.smtpHost)
   await client.command(`EHLO ${os.hostname()}`)
   await client.command('AUTH LOGIN')
-  await client.command(Buffer.from(CONFIG.smtpUser, 'utf8').toString('base64'))
+  await client.command(Buffer.from(config.smtpUser, 'utf8').toString('base64'))
   await client.command(Buffer.from(password, 'utf8').toString('base64'))
-  await client.command(`MAIL FROM:<${CONFIG.smtpUser}>`)
-  await client.command(`RCPT TO:<${CONFIG.kindleEmail}>`)
+  await client.command(`MAIL FROM:<${config.smtpUser}>`)
+  await client.command(`RCPT TO:<${config.kindleEmail}>`)
   await client.command('DATA')
 
   // Dot-stuff: SMTP terminates DATA with a lone "." line.
@@ -181,7 +205,7 @@ async function main() {
   await client.sendRaw(`${stuffed}\r\n.\r\n`)
   client.end()
 
-  console.log(`Sent to Kindle: ${path.basename(epubPath)} -> ${CONFIG.kindleEmail}`)
+  console.log(`Sent to Kindle: ${path.basename(epubPath)} -> ${config.kindleEmail}`)
 }
 
 main().catch((e) => {
